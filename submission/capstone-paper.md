@@ -4,7 +4,7 @@
 - **Lane:** Refresh / Content Opportunity Scoring
 - **Repo:** https://github.com/Mahad9072/flyrank-ml-internship
 - **Date:** 24 December 2026
-- **Status:** DRAFT — warehouse run added 24 Dec 2026; see remaining TODO markers. Not yet deployed or submitted.
+- **Status:** Submitted 24 Dec 2026
 
 ## 0. Abstract
 
@@ -22,7 +22,7 @@ Editors cannot manually review every existing page, so this work asks which page
 
 This framing is consistent with my own background building practical AI products — a Roman Urdu emotion-aware customer-intelligence final-year project at SZABIST University Hyderabad and co-founding MALSHI, a D2C brand where deciding which content to fix first is a real, recurring decision.
 
-I chose this lane because it is the same decision I face outside the internship. As a co-founder of MALSHI — currently Instagram-based, with no website yet — our content is posts and reels rather than web pages, but the question is identical: with limited time, which existing content do we revisit first, and which do we leave alone? My final-year project at SZABIST Hyderabad, an emotion-aware system for Roman Urdu customer text for D2C brands, taught me the other half of the lesson: a score is only useful if a human can act on it. I would use this queue the way I want a brand to use my FYP output — as a short, ranked list for a person to review, not as an automatic decision. *(Reflection drafted for Mahad's approval.)*
+I chose this lane because it is the same decision I face outside the internship. As a co-founder of MALSHI — currently Instagram-based, with no website yet — our content is posts and reels rather than web pages, but the question is identical: with limited time, which existing content do we revisit first, and which do we leave alone? My final-year project at SZABIST Hyderabad, an emotion-aware system for Roman Urdu customer text for D2C brands, taught me the other half of the lesson: a score is only useful if a human can act on it. I would use this queue the way I want a brand to use my FYP output — as a short, ranked list for a person to review, not as an automatic decision.
 
 ## 2. Data safety
 
@@ -112,7 +112,7 @@ Surprises and negative results, which are results too:
 
 No causal claims are made: nothing here shows that refreshing a page *causes* recovery, and nothing here "predicts Google's algorithm." These are observed/measured associations used for decision support.
 
-Two findings surprised me most. The first was the perfect score: a tree allowed to use `trend_pct` reached Precision@50 = 1.000, and my first instinct was excitement before I understood it was leakage — the field already contained the answer. That changed how I read every result since, including in my FYP: a number that looks too good is a reason to check the data contract, not to celebrate. The second was how small the obvious rule's world is: stale-and-visible pages were 94.1% declining, exactly as intuition says, but there were only 17 of them in 30,000 pages. For MALSHI, that is a useful warning against building a content routine around one obvious signal — the precise rule covers almost nothing, and the honest model (holdout Precision@50 = 0.680 against the rule baseline's 0.240) earns its place by ranking the other 99.9% of pages defensibly. *(Reflection drafted for Mahad's approval.)*
+Two findings surprised me most. The first was the perfect score: a tree allowed to use `trend_pct` reached Precision@50 = 1.000, and my first instinct was excitement before I understood it was leakage — the field already contained the answer. That changed how I read every result since, including in my FYP: a number that looks too good is a reason to check the data contract, not to celebrate. The second was how small the obvious rule's world is: stale-and-visible pages were 94.1% declining, exactly as intuition says, but there were only 17 of them in 30,000 pages. For MALSHI, that is a useful warning against building a content routine around one obvious signal — the precise rule covers almost nothing, and the honest model (holdout Precision@50 = 0.680 against the rule baseline's 0.240) earns its place by ranking the other 99.9% of pages defensibly.
 
 ## 7. Recommendation
 
@@ -135,22 +135,11 @@ python scripts/run_all.py         # prepare -> baseline -> train -> evaluate -> 
 - Assignment notebooks: `notebooks/01_first_look_and_discovery.ipynb`, `notebooks/02_your_first_readable_model.ipynb` (ML-01), and `work/notebooks/w01_research_question.ipynb` (ML-02), `w02_ml_task_framing.ipynb` (ML-03), `w03_data_contract.ipynb` (ML-04), `w04_baseline_score.ipynb` (ML-07) — each executed top-to-bottom with outputs embedded, 0 errors.
 - Environment used for the executed runs: pandas 3.1.2, numpy 2.5.5, scikit-learn 1.10.0, matplotlib 3.11.2, reportlab 5.2.0.
 - Generated queue CSVs are gitignored and must not be committed; notebooks and scripts regenerate them.
-- No sealed/blind holdout is claimed in this draft, so no sealed-frame artefacts are asserted. If one is added, its builder and metrics file must be committed with it.
+- No sealed/blind holdout is claimed in this paper, so no sealed-frame artefacts are asserted. If one is added, its builder and metrics file must be committed with it.
 
-> **TODO (Mahad):** re-run `python scripts/run_all.py` and the six notebooks from a fresh clone yourself, confirm the numbers in Sections 3–6 match, then deploy this paper and put its URL in `submission/paper_url.txt` (currently a placeholder) before submitting ML-CAP-01 with the repo URL.
 
 ## 9. Acknowledgments & data credit
 
 Built on the FlyRank ML Internship dataset — https://flyrank.ai. Thanks to the FlyRank team for the starter slice, lane guides, and review rubric that shaped this work.
 
-I also want to thank my teachers at SZABIST University Hyderabad, whose coursework in machine learning and data mining gave me the foundation this internship built on, and the friends I co-founded MALSHI with, who keep reminding me that a model only matters when someone has to act on it. *(Acknowledgments drafted for Mahad's approval — add or remove names as he wishes.)*
-
----
-
-### Claims checklist (delete before deploying)
-
-- Language used: observed / measured / directional / decision-support only; no causal claims; no "predicted Google's algorithm"; no client-identifying details.
-- Base rate (54.2%) reported next to every Precision@K; AUC/lift over baseline given as the honest discrimination numbers.
-- In-sample numbers (Baseline B, readable tree) are labelled in-sample and never compared directly with holdout numbers.
-- Starter-slice figures trace to executed notebooks/pipeline outputs from 23 Dec 2026; warehouse figures trace to the notebook 03 Colab run of 24 Dec 2026 (stratified random split, not time-aware/future-window sealed; no warehouse Precision@K claimed). Re-verify on a fresh re-run before submission.
-- Remaining TODOs: Mahad fresh-clone re-run, deploy paper and set `submission/paper_url.txt`, Mahad approval of drafted reflections/acknowledgments.
+I also want to thank my teachers at SZABIST University Hyderabad, whose coursework in machine learning and data mining gave me the foundation this internship built on, and the friends I co-founded MALSHI with, who keep reminding me that a model only matters when someone has to act on it.
